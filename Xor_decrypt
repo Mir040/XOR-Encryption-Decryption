@@ -1,0 +1,26 @@
+import base64
+
+ciphertext_b64 = "Jw0KBlIMAEUXHRdFKyoxVRENEgkPEBwCFkQ="
+passphrase = "secure"
+
+# Step 1: Decode base64
+cipher_bytes = base64.b64decode(ciphertext_b64)
+
+# Step 2: XOR decrypt with passphrase
+def xor_decrypt(data_bytes, key):
+    key_bytes = key.encode()
+    decrypted_bytes = bytearray()
+    for i in range(len(data_bytes)):
+        decrypted_bytes.append(data_bytes[i] ^ key_bytes[i % len(key_bytes)])
+    return decrypted_bytes
+
+decrypted = xor_decrypt(cipher_bytes, passphrase)
+
+# Convert decrypted bytes to string (assuming UTF-8)
+try:
+    plaintext = decrypted.decode('utf-8')
+except UnicodeDecodeError:
+    plaintext = decrypted.decode('latin1')  # fallback decoding
+
+print("Decrypted plaintext:")
+print(plaintext)
